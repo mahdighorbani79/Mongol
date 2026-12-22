@@ -11,8 +11,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Unzip project
-        run: unzip -o src.zip -d project
+      - name: Find and unzip project
+        run: |
+          ZIP=$(find . -name 'src.zip' | head -n1)
+          echo "Found: $ZIP"
+          unzip -o "$ZIP" -d project
 
       - uses: actions/setup-java@v4
         with:
@@ -20,6 +23,8 @@ jobs:
           java-version: '17'
 
       - uses: android-actions/setup-android@v3
+        with:
+          packages: ''
 
       - uses: gradle/actions/setup-gradle@v4
         with:
